@@ -121,10 +121,13 @@
           "xorriso"
           "pi-coding-agent"
           "gh"
+          "zellij"
+          "herdr"
         ];
         # List of Cask Apps
         casks = [
           "wezterm"
+          "ghostty"
           "visual-studio-code"
           "rstudio"
           "r-app"
