@@ -1,5 +1,6 @@
 # Home-manager switch is not necessary when is used with nix-darwin. darwin-rebuild will do it.
 {
+  config,
   pkgs,
   lib,
   ...
@@ -146,6 +147,32 @@ in {
     #   };
     # };
     #   };
+  };
+
+  # User LaunchAgents (~/Library/LaunchAgents). Paths point into repos that build
+  # their own binaries; the agent just fails until the binary exists.
+  launchd.agents.tesis-reuniones = let
+    home = config.home.homeDirectory;
+  in {
+    enable = true;
+    config = {
+      # Must match the label the app expects (tesis-brain meeting watcher).
+      Label = "local.tesis-brain.reuniones";
+      ProgramArguments = [
+        "${home}/Developer/tesis/tesis-brain/99_Sistema/hermes/cache/Hermes Reuniones.app/Contents/MacOS/vigilante"
+      ];
+      # TCC permissions are granted to the app bundle, not to launchd.
+      AssociatedBundleIdentifiers = ["local.tesis-brain.reuniones"];
+      RunAtLoad = true;
+      # A second instance exits 0 (lock held): restart only after a crash or error exit.
+      KeepAlive = {SuccessfulExit = false;};
+      ProcessType = "Interactive";
+      LimitLoadToSessionType = "Aqua";
+      ThrottleInterval = 30;
+      EnvironmentVariables.PATH = "${home}/.local/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+      StandardOutPath = "${home}/Library/Logs/hermes-reuniones.launchd.log";
+      StandardErrorPath = "${home}/Library/Logs/hermes-reuniones.launchd.log";
+    };
   };
 
   # Install missing self-updating tools; existing ones update themselves.

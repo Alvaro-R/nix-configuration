@@ -38,6 +38,7 @@ that is not declared here is REMOVED on the next rebuild.
 | Self-updating tool with official installer (e.g. Claude Code) | `home.nix` → `selfUpdatingTools` |
 | Global npm package | `home.nix` → `npmGlobalPackages` (and `npmAllowScripts` if it needs install scripts) |
 | Dotfiles / config files | `home.nix` → `home.file` |
+| User background service (LaunchAgent) | `home.nix` → `launchd.agents.<name>` (set `config.Label` explicitly) |
 
 Prefer nixpkgs when the package exists and is up to date; use Homebrew for GUI
 apps and tools that are missing or stale in nixpkgs.
