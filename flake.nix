@@ -129,6 +129,7 @@
           "wezterm"
           "ghostty"
           "visual-studio-code"
+          "zed"
           "rstudio"
           "r-app"
           "spotify"
